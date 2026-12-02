@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hack My Code — See the Exploit, Get the Fix</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🛡️</span>
+      <span class="brand-name">Hack My Code</span>
+    </div>
+    <p class="tagline">Paste your code. We don't just say "you have a bug" — we prove it, then fix it.</p>
+  </header>
+
+  <main class="container">
+
+    <section class="input-section">
+      <label for="codeInput" class="label">Paste your login / API / backend code below</label>
+      <textarea id="codeInput" placeholder="// Paste your code here, e.g. a login route, a SQL query, an API endpoint...
+function login(username, password) {
+  const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`;
+  return db.execute(query);
+}"></textarea>
+
+      <div class="controls">
+        <select id="langSelect">
+          <option value="auto">Auto-detect language</option>
+          <option value="javascript">JavaScript / Node.js</option>
+          <option value="python">Python</option>
+          <option value="php">PHP</option>
+          <option value="java">Java</option>
+          <option value="sql">SQL</option>
+          <option value="other">Other</option>
+        </select>
+        <button id="hackBtn" class="hack-btn">💀 Hack My Code</button>
+      </div>
+      <p class="apikey-warning" id="apiKeyWarning"></p>
+    </section>
+
+    <section class="output-section" id="outputSection" style="display:none;">
+
+      <div class="card" id="loadingCard" style="display:none;">
+        <div class="spinner"></div>
+        <p id="loadingText">Analyzing your code like an attacker would...</p>
+      </div>
+
+      <div class="card vuln-card" id="vulnCard" style="display:none;">
+        <h2>🚨 Vulnerabilities Found</h2>
+        <div id="vulnList"></div>
+      </div>
+
+      <div class="card exploit-card" id="exploitCard" style="display:none;">
+        <h2>💥 Proof of Exploit</h2>
+        <p class="subtle">Here's how an attacker would actually break this:</p>
+        <pre id="exploitCode"><code></code></pre>
+      </div>
+
+      <div class="card fix-card" id="fixCard" style="display:none;">
+        <h2>✅ The Fix</h2>
+        <p class="subtle">Here's your code, patched and safe:</p>
+        <pre id="fixCode"><code></code></pre>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>⚠️ Only paste code you own or have permission to test. This tool explains attacks conceptually against your own pasted snippet — it does not attack live/real systems.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
